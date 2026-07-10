@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://adeyemi-mubarak-dev.vercel.app/sitemap.xml
