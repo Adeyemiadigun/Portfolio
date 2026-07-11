@@ -1,5 +1,6 @@
 import { motion } from "framer-motion"
-import { experience } from "../data/projects"
+import { experience, certifications } from "../data/projects"
+import { Award } from "lucide-react"
 
 export default function ExperienceSection() {
   return (
@@ -47,6 +48,45 @@ export default function ExperienceSection() {
             </motion.div>
           ))}
         </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="mt-16 max-w-3xl"
+        >
+          <h3 className="text-sm font-mono text-accent uppercase tracking-widest mb-6">
+            Certifications
+          </h3>
+          {certifications.map((cert) => (
+            <a
+              key={cert.title}
+              href={cert.credentialUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-4 p-4 rounded-xl bg-bg-primary border border-border hover:border-accent/30 transition-all group"
+            >
+              {cert.image ? (
+                <img
+                  src={cert.image}
+                  alt={`${cert.title} certificate`}
+                  className="w-14 h-10 rounded object-cover border border-border shrink-0"
+                />
+              ) : (
+                <Award size={20} className="text-accent shrink-0" />
+              )}
+              <div>
+                <p className="text-sm font-medium text-text-primary group-hover:text-accent transition-colors">
+                  {cert.title}
+                </p>
+                <p className="text-xs text-text-secondary">
+                  {cert.issuer} — {cert.date}
+                </p>
+              </div>
+            </a>
+          ))}
+        </motion.div>
       </div>
     </section>
   )

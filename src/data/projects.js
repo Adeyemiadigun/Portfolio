@@ -40,7 +40,7 @@ export const projects = [
     title: "School Management System",
     tagline: "Full LMS — Powers 300 Arundel Learning Center Live",
     description:
-      "The impact: a production-grade platform managing the complete school lifecycle for 300+ students — enrollment, class management, CBT exam delivery, auto/theory grading, result computation, report cards, and promotions. Built with .NET 9 Clean Architecture and 25+ API controllers.",
+      "Freelance project delivered with a team of 3. A production-grade platform managing the complete school lifecycle for 300+ students — enrollment, class management, CBT exam delivery, auto/theory grading, result computation, report cards, and promotions. Built with .NET 9 Clean Architecture and 25+ API controllers.",
     tech: [".NET 9", "ASP.NET Core", "EF Core", "PostgreSQL", "JWT", "SignalR", "Hangfire", "React"],
     liveUrl: "https://300arundellearningcenter.com.ng/",
     githubUrl: "https://github.com/Adeyemiadigun",
@@ -52,6 +52,25 @@ export const projects = [
       "Real-time notifications via SignalR + Hangfire background jobs",
       "Multi-level school support (Primary, Junior, Senior Secondary)",
       "Powers 300 Arundel Learning Center live in production",
+    ],
+  },
+  {
+    id: "coding-assessment",
+    title: "Coding Assessment Web App",
+    tagline: "Full-Stack Assessment Platform with AI-Powered Question Generation",
+    description:
+      "A comprehensive coding assessment platform supporting Admin, Instructor, and Student roles. Features AI-powered question generation via OpenRouter, multi-language code execution through Judge0 API, and a Monaco code editor. Clean Architecture with .NET 9 backend, PostgreSQL, Hangfire for background jobs, and a vanilla JS + Alpine.js frontend.",
+    tech: [".NET 9", "ASP.NET Core", "EF Core", "PostgreSQL", "JWT", "Judge0", "Monaco Editor", "Alpine.js", "Tailwind CSS", "Hangfire", "OpenRouter AI", "FluentValidation", "Chart.js"],
+    liveUrl: null,
+    githubUrl: "https://github.com/Adeyemiadigun/FinalProject.git",
+    screenshot: null,
+    featured: false,
+    highlights: [
+      "AI question generation via OpenRouter with multiple model support",
+      "Multi-language code execution via Judge0 API with Monaco Editor",
+      "MCQ, Objective, and Code Challenge assessment types with dedicated grading strategies",
+      "Three-role system: Admin, Instructor, Student with distinct dashboards",
+      "Grading strategy pattern — MCQ, Objective, and Code Challenge grading engines",
     ],
   },
 ]
@@ -78,12 +97,26 @@ export const skills = [
     items: ["Clean Architecture", "CQRS", "DDD", "Microservices", "Repository Pattern", "SOLID"],
   },
   {
+    category: "AI & LLMs",
+    items: ["OpenRouter", "Google AI", "Prompt Engineering", "AI Integration"],
+  },
+  {
     category: "DevOps & Tools",
     items: ["Docker", "Git/GitHub", "CI/CD", "Vercel", "Render", "AWS S3", "Cloudinary"],
   },
 ]
 
 export const experience = [
+  {
+    role: "Freelance Full-Stack Developer",
+    company: "Self-Employed",
+    period: "Jun 2024 – Present",
+    items: [
+      "Delivered School Management System for Arundel Learning Center with a team of 3 — full LMS with exams, grading, and reporting",
+      "Built AjoCore digital thrift platform with automated payout sweeps and Nomba payment integration",
+      "Developed coding assessment platform with AI question generation and multi-language code execution",
+    ],
+  },
   {
     role: "Backend Developer",
     company: "Sysbeams",
@@ -93,5 +126,15 @@ export const experience = [
       "Co-developed Minaret Admission API handling full lifecycle — applications, Paystack fees, AWS S3 docs, PDF offers, hostel allocation",
       "Worked on IDH Sustainable Trade Initiative — backend service integration and internal API development",
     ],
+  },
+]
+
+export const certifications = [
+  {
+    title: "Software Development Program",
+    issuer: "3MTT Nigeria",
+    date: "December 2025",
+    credentialUrl: "https://app.3mtt.training/verify?id=FE/23/96007466",
+    image: "/3mtt-certificate.webp",
   },
 ]
