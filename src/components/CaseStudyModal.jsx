@@ -110,12 +110,26 @@ export default function CaseStudyModal({ projectId, onClose, onSelectProject }) 
           </div>
 
           {project.screenshot && (
-            <div className="rounded-2xl overflow-hidden border border-rule bg-paper-sunken">
-              <img
-                src={project.screenshot}
-                alt={`${project.title} interface preview`}
-                className="w-full aspect-[16/9] object-cover object-top"
-              />
+            <div className="rounded-2xl overflow-hidden border border-rule-strong/60 bg-paper-sunken">
+              <div className="flex items-center gap-2 px-3.5 py-2 border-b border-rule bg-paper-raised/95">
+                <div className="flex items-center gap-1.5">
+                  <span className="size-2.5 rounded-full bg-rule-strong" />
+                  <span className="size-2.5 rounded-full bg-rule-strong" />
+                  <span className="size-2.5 rounded-full bg-signal/70" />
+                </div>
+                <span className="ml-2 text-[11px] font-mono text-ink-faint truncate">
+                  {project.liveUrl
+                    ? project.liveUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")
+                    : project.title.toLowerCase()}
+                </span>
+              </div>
+              <div className="aspect-[16/9] w-full bg-paper-sunken overflow-hidden">
+                <img
+                  src={project.screenshot}
+                  alt={`${project.title} interface preview`}
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
             </div>
           )}
 

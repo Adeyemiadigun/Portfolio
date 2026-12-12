@@ -76,14 +76,37 @@ export default function ProjectsSection({ onOpenCaseStudy }) {
               transition={{ duration: 0.25 }}
               className="rounded-3xl border border-rule-strong/60 bg-paper-raised overflow-hidden shadow-xl grid lg:grid-cols-[1.15fr_0.85fr]"
             >
-              {/* Left visual panel: Screenshot OR Architectural Metric Blueprint */}
-              <div className="relative bg-paper-sunken border-b lg:border-b-0 lg:border-r border-rule min-h-[260px] sm:min-h-[340px] flex flex-col justify-between overflow-hidden">
+              {/* Left visual panel: Browser-framed Screenshot OR Architectural Metric Blueprint */}
+              <div className="relative bg-paper-sunken border-b lg:border-b-0 lg:border-r border-rule flex flex-col justify-center overflow-hidden">
                 {current.screenshot ? (
-                  <img
-                    src={current.screenshot}
-                    alt={`${current.title} interface preview`}
-                    className="w-full h-full object-cover object-top"
-                  />
+                  <div className="relative p-4 sm:p-6 lg:p-7 flex flex-col justify-center h-full">
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 halftone-signal opacity-[0.07]"
+                    />
+                    <div className="relative rounded-2xl overflow-hidden border border-rule-strong/60 bg-paper shadow-lg">
+                      {/* Minimal dev browser chrome */}
+                      <div className="flex items-center gap-2 px-3.5 py-2 border-b border-rule bg-paper-raised/95">
+                        <div className="flex items-center gap-1.5">
+                          <span className="size-2.5 rounded-full bg-rule-strong" />
+                          <span className="size-2.5 rounded-full bg-rule-strong" />
+                          <span className="size-2.5 rounded-full bg-signal/70" />
+                        </div>
+                        <span className="ml-2 text-[11px] font-mono text-ink-faint truncate">
+                          {current.liveUrl
+                            ? current.liveUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")
+                            : current.title.toLowerCase()}
+                        </span>
+                      </div>
+                      <div className="aspect-[16/9] w-full bg-paper-sunken overflow-hidden">
+                        <img
+                          src={current.screenshot}
+                          alt={`${current.title} interface preview`}
+                          className="w-full h-full object-cover object-top"
+                        />
+                      </div>
+                    </div>
+                  </div>
                 ) : (
                   <div className="relative flex-1 p-7 sm:p-10 flex flex-col justify-between">
                     <div

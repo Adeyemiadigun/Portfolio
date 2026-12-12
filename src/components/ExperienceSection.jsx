@@ -1,6 +1,11 @@
 import { motion } from "framer-motion"
-import { Award, ArrowUpRight } from "lucide-react"
+import { Award, ArrowUpRight, Building2, Rocket } from "lucide-react"
 import { experience, certifications } from "../data/projects"
+
+const companyMarks = {
+  Sysbeams: { icon: Building2, initials: "SB" },
+  "Self-Employed & Startups": { icon: Rocket, initials: "AM" },
+}
 
 export default function ExperienceSection() {
   return (
@@ -26,25 +31,33 @@ export default function ExperienceSection() {
         </motion.div>
 
         <div className="space-y-6">
-          {experience.map((job, i) => (
-            <motion.article
-              key={job.company}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: i * 0.08 }}
-              className="rounded-3xl border border-rule bg-paper-raised/90 p-6 sm:p-8"
-            >
-              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-5 pb-5 border-b border-rule">
-                <div>
-                  <h3 className="text-xl sm:text-2xl font-bold text-ink">{job.company}</h3>
-                  <p className="text-sm font-medium text-signal mt-0.5">{job.role}</p>
+          {experience.map((job, i) => {
+            const mark = companyMarks[job.company] || { icon: Building2, initials: "CO" }
+            const MarkIcon = mark.icon
+            return (
+              <motion.article
+                key={job.company}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45, delay: i * 0.08 }}
+                className="rounded-3xl border border-rule bg-paper-raised/90 p-6 sm:p-8"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-5 pb-5 border-b border-rule">
+                  <div className="flex items-center gap-3.5">
+                    <div className="size-12 rounded-2xl bg-signal-soft border border-signal/30 flex items-center justify-center text-signal shrink-0">
+                      <MarkIcon size={20} />
+                    </div>
+                    <div>
+                      <h3 className="text-xl sm:text-2xl font-bold text-ink">{job.company}</h3>
+                      <p className="text-sm font-medium text-signal mt-0.5">{job.role}</p>
+                    </div>
+                  </div>
+                  <div className="sm:text-right font-mono text-xs text-ink-faint">
+                    <p className="text-ink-muted">{job.period}</p>
+                    <p className="mt-0.5">{job.location}</p>
+                  </div>
                 </div>
-                <div className="sm:text-right font-mono text-xs text-ink-faint">
-                  <p className="text-ink-muted">{job.period}</p>
-                  <p className="mt-0.5">{job.location}</p>
-                </div>
-              </div>
 
               <ul className="space-y-3 mb-6">
                 {job.items.map((item) => (
@@ -68,8 +81,9 @@ export default function ExperienceSection() {
                   </span>
                 ))}
               </div>
-            </motion.article>
-          ))}
+              </motion.article>
+            )
+          })}
         </div>
 
         {/* Certifications */}
