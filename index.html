@@ -1,31 +1,43 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.svg" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Full-Stack Developer specializing in .NET, Node.js, and React. Built AgroGuardian AI (3rd Place G-Spark Hackathon), AjoCore, and the School Management System powering 300 Arundel Learning Center live." />
+    <meta name="description" content="Full-Stack Software Engineer specializing in C# / .NET, Node.js, TypeScript, and React. 4× Hackathon Honoree (10Alytics Global 6th/394, DevFest Abeokuta 3rd Place, Hacktoberfest Best Open-Source AI, G-SPARK 2nd Runner-Up). Built MedLoop AI, AgroGuardian AI, FarmHand, PatchSignal, AjoCore, Rent-Bridge, and the LMS powering 300 Arundel Learning Center." />
     <link rel="canonical" href="https://adeyemi-mubarak.is-a.dev/" />
 
-    <meta property="og:title" content="Adeyemi Mubarak | Full-Stack Developer" />
-    <meta property="og:description" content=".NET + Node.js + React developer. Clean architecture, scalable backends, fast frontends." />
+    <meta property="og:title" content="Adeyemi Mubarak | Full-Stack Software Engineer" />
+    <meta property="og:description" content="C# / .NET, Node.js, TypeScript & React engineer. Clean architecture, scalable APIs, and production-ready web platforms." />
     <meta property="og:url" content="https://adeyemi-mubarak.is-a.dev/" />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://adeyemi-mubarak.is-a.dev/og-image.png" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Adeyemi Mubarak | Full-Stack Developer" />
-    <meta name="twitter:description" content=".NET + Node.js + React developer. Clean architecture, scalable backends, fast frontends." />
+    <meta name="twitter:title" content="Adeyemi Mubarak | Full-Stack Software Engineer" />
+    <meta name="twitter:description" content="C# / .NET, Node.js, TypeScript & React engineer. Clean architecture, scalable APIs, and production-ready web platforms." />
+
+    <!-- Prevent theme flash -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("am-theme");
+          var theme = saved === "light" || saved === "dark" ? saved : "dark";
+          document.documentElement.classList.toggle("dark", theme === "dark");
+          document.documentElement.classList.toggle("light", theme === "light");
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {}
+      })();
+    </script>
 
     <!-- Plausible Analytics -->
     <script defer data-domain="adeyemi-mubarak.is-a.dev" src="https://plausible.io/js/script.js"></script>
 
-    <title>Adeyemi Mubarak | Full-Stack Developer (.NET, Node.js, React)</title>
+    <title>Adeyemi Mubarak | Full-Stack Software Engineer (.NET, Node.js, React)</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div id="root"></div>

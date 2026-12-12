@@ -1,81 +1,106 @@
 import { motion } from "framer-motion"
-import { Code2, Award, Building2, Users } from "lucide-react"
 
 const stats = [
-  { icon: Code2, label: "Projects Built", value: "6+" },
-  { icon: Award, label: "Hackathon Placement", value: "3rd Place" },
-  { icon: Building2, label: "Current Role", value: "Backend Dev @ Sysbeams" },
-  { icon: Users, label: "Team Experience", value: "Teams of 7" },
+  { value: "2+", label: "Years building" },
+  { value: "12+", label: "Shipped builds" },
+  { value: "04", label: "Hackathon awards" },
+  { value: "Open", label: "Mon to Fri", accent: true },
 ]
 
 export default function AboutSection() {
   return (
-    <section id="about" className="py-24 sm:py-32 bg-bg-secondary/50">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+    <section
+      id="about"
+      aria-label="About"
+      className="py-24 sm:py-28 bg-paper-sunken/70 border-b border-rule"
+    >
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.45 }}
           className="mb-12"
         >
-          <p className="text-accent font-mono text-sm mb-2">/about</p>
-          <h2 className="text-3xl sm:text-4xl font-black tracking-tight">About Me</h2>
+          <p className="text-xs font-mono uppercase tracking-wider text-ink-faint mb-2">
+            Background
+          </p>
+          <h2 className="text-4xl sm:text-5xl font-bold tracking-tight text-ink">About</h2>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-12 items-start">
+        <div className="grid lg:grid-cols-[0.88fr_1.12fr] gap-8 lg:gap-12 items-start">
+          {/* Left profile & stat card */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
+            transition={{ duration: 0.45, delay: 0.08 }}
+            className="rounded-3xl border border-rule bg-paper-raised p-7"
           >
-            <p className="text-text-secondary leading-relaxed mb-4">
-              Full-Stack Developer with expertise in building cloud-native, scalable applications
-              using the <span className="text-text-primary font-medium">.NET ecosystem</span> (C#, ASP.NET Core)
-              and <span className="text-text-primary font-medium">Node.js</span> on the backend, and{" "}
-              <span className="text-text-primary font-medium">React</span>, Tailwind CSS,
-              and modern JavaScript frameworks on the frontend.
-            </p>
-            <p className="text-text-secondary leading-relaxed mb-4">
-              I translate complex requirements into secure, high-performing solutions — bridging clean
-              UI design with robust backend architecture. I've worked in hackathon, freelance, and
-              enterprise team environments.
-            </p>
-            <p className="text-text-secondary leading-relaxed mb-8">
-              I'm passionate about <span className="text-text-primary font-medium">Clean Architecture</span>,
-              Domain-Driven Design, and building systems that are maintainable, testable, and scalable
-              from day one.
-            </p>
-            <motion.a
-              href="#contact"
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: 0.3 }}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-border text-text-primary font-medium hover:border-accent hover:text-accent transition-all text-sm"
-            >
-              Have a project in mind? Let's talk →
-            </motion.a>
+            <div className="flex items-center gap-4 pb-6 mb-6 border-b border-rule">
+              <div className="size-14 rounded-2xl bg-signal-soft border border-signal/35 flex items-center justify-center font-display text-xl font-bold text-signal shrink-0">
+                AM
+              </div>
+              <div>
+                <p className="font-display text-lg font-bold text-ink">Adeyemi Mubarak</p>
+                <p className="text-xs font-mono text-ink-faint mt-0.5">
+                  Full-Stack Software Engineer · Nigeria
+                </p>
+                <p className="text-xs text-ink-muted mt-0.5">Backend Dev @ Sysbeams</p>
+              </div>
+            </div>
+
+            <dl className="grid grid-cols-2 gap-4">
+              {stats.map((stat) => (
+                <div
+                  key={stat.label}
+                  className="rounded-2xl border border-rule bg-paper-sunken/70 p-4"
+                >
+                  <dd
+                    className={`font-display text-2xl sm:text-3xl font-bold tabular-nums ${
+                      stat.accent ? "text-signal" : "text-ink"
+                    }`}
+                  >
+                    {stat.accent ? `• ${stat.value}` : stat.value}
+                  </dd>
+                  <dt className="text-xs font-mono text-ink-faint mt-1">{stat.label}</dt>
+                </div>
+              ))}
+            </dl>
           </motion.div>
 
+          {/* Right editorial narrative */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="grid grid-cols-2 gap-4"
+            transition={{ duration: 0.45, delay: 0.14 }}
+            className="space-y-5 text-base sm:text-lg text-ink-muted leading-relaxed"
           >
-            {stats.map((stat) => (
-              <div
-                key={stat.label}
-                className="bg-bg-primary rounded-xl border border-border p-5"
-              >
-                <stat.icon className="text-accent mb-2" size={20} />
-                <p className="text-2xl font-bold">{stat.value}</p>
-                <p className="text-xs text-text-secondary mt-1">{stat.label}</p>
-              </div>
-            ))}
+            <p>
+              I am a full-stack engineer focused on building cloud-native, reliable software with
+              the <strong className="text-ink font-semibold">.NET ecosystem (C#, ASP.NET Core)</strong>{" "}
+              and <strong className="text-ink font-semibold">Node.js</strong> on the backend, paired
+              with <strong className="text-ink font-semibold">React, TypeScript, and Next.js</strong>{" "}
+              on the frontend.
+            </p>
+            <p>
+              Across <strong className="text-ink font-semibold">fintech</strong>,{" "}
+              <strong className="text-ink font-semibold">healthtech</strong>,{" "}
+              <strong className="text-ink font-semibold">agritech</strong>,{" "}
+              <strong className="text-ink font-semibold">edtech</strong>, and{" "}
+              <strong className="text-ink font-semibold">developer tools</strong>, I care about
+              clear data models, deterministic verification, and systems that stay{" "}
+              <span className="text-signal font-medium">
+                easy for the next engineer to ship on
+              </span>
+              .
+            </p>
+            <p>
+              From production school and university portals to 48-hour global hackathon builds with
+              Team HackForge, I bridge clean architecture (CQRS, DDD, background workers, and
+              hardened auth) with fast, intentional user interfaces.
+            </p>
           </motion.div>
         </div>
       </div>
