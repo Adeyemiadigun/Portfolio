@@ -7,39 +7,37 @@ export default function CollaborationsSection({ onOpenCaseStudy }) {
     <section
       id="hackathons"
       aria-label="Hackathons"
-      className="py-24 sm:py-28 bg-paper-sunken/70 border-b border-rule"
+      className="py-20 sm:py-24 bg-paper-sunken/70 border-b border-rule"
     >
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.45 }}
-          className="mb-12"
+          transition={{ duration: 0.4 }}
+          className="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4"
         >
-          <p className="text-xs font-mono uppercase tracking-wider text-ink-faint mb-2">
-            Competition record
-          </p>
-          <h2 className="text-4xl sm:text-5xl font-bold tracking-tight text-ink mb-3">
-            Hackathons
-          </h2>
-          <p className="text-ink-muted max-w-2xl leading-relaxed">
-            Five builds shipped under tight competition clocks — from global finalists to category
-            wins and podium finishes with Team HackForge.
+          <div>
+            <p className="font-mono text-xs uppercase tracking-wider text-ink-faint mb-2">
+              03 / Competition Record
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-ink">Hackathons</h2>
+          </div>
+          <p className="text-sm text-ink-muted max-w-md">
+            Five builds shipped under strict competition clocks with Team HackForge.
           </p>
         </motion.div>
 
-        <ul className="divide-y divide-rule border-t border-b border-rule">
+        <ul className="divide-y divide-rule border-y border-rule">
           {hackathons.map((item, i) => (
             <motion.li
               key={item.projectId}
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.05 }}
-              className="py-8 px-2 sm:px-4 -mx-2 sm:-mx-4 rounded-2xl hover:bg-paper-raised/60 transition-colors grid lg:grid-cols-[200px_1fr_auto] gap-5 lg:gap-8 items-start"
+              transition={{ duration: 0.35, delay: i * 0.04 }}
+              className="py-7 grid lg:grid-cols-[190px_1fr_auto] gap-4 lg:gap-8 items-start hover:bg-paper-raised/40 transition-colors px-2 -mx-2"
             >
-              {/* Left rank & date column */}
               <div>
                 <p className="font-display text-2xl sm:text-3xl font-bold text-signal leading-none tabular-nums">
                   {item.placement}
@@ -47,26 +45,24 @@ export default function CollaborationsSection({ onOpenCaseStudy }) {
                 <p className="font-mono text-xs text-ink-faint mt-2">{item.date}</p>
               </div>
 
-              {/* Center editorial details */}
               <div>
-                <p className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-paper-raised border border-rule text-ink-muted mb-2.5">
+                <p className="font-mono text-xs text-ink-faint uppercase tracking-wider mb-1">
                   {item.event}
                 </p>
                 <h3 className="text-xl sm:text-2xl font-bold text-ink mb-1">{item.title}</h3>
-                <p className="text-xs font-mono text-ink-faint mb-3">{item.meta}</p>
+                <p className="font-mono text-xs text-ink-faint mb-3">{item.meta}</p>
                 <p className="text-sm sm:text-base text-ink-muted leading-relaxed max-w-2xl">
                   {item.summary}
                 </p>
               </div>
 
-              {/* Right CTA */}
               <div className="lg:pt-1">
                 <button
                   type="button"
                   onClick={() => onOpenCaseStudy(item.projectId)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-rule-strong bg-paper-raised text-xs font-medium text-ink hover:border-signal hover:text-signal transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-rule-strong font-mono text-xs uppercase tracking-wider text-ink hover:border-signal hover:text-signal transition-colors cursor-pointer whitespace-nowrap"
                 >
-                  Read case study
+                  Case Study
                   <ArrowUpRight size={13} />
                 </button>
               </div>

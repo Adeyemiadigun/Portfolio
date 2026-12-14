@@ -64,7 +64,7 @@ export default function CommandPalette({ open, onClose, theme, onToggleTheme, on
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl rounded-2xl border border-rule-strong bg-paper-raised shadow-2xl overflow-hidden"
+        className="w-full max-w-xl rounded-md border border-rule-strong bg-paper-raised shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 px-4 py-3.5 border-b border-rule">

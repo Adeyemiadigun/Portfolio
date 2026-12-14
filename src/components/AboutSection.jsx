@@ -1,10 +1,12 @@
 import { motion } from "framer-motion"
 
-const stats = [
-  { value: "2+", label: "Years building" },
-  { value: "12+", label: "Shipped builds" },
-  { value: "04", label: "Hackathon awards" },
-  { value: "Open", label: "Mon to Fri", accent: true },
+const specs = [
+  { label: "ENGINEER", value: "Adeyemi Mubarak" },
+  { label: "BASE", value: "Abeokuta, Nigeria · Remote" },
+  { label: "CURRENT", value: "Backend Developer @ Sysbeams" },
+  { label: "CORE STACK", value: "C# / .NET 10 · Node.js · TypeScript · React" },
+  { label: "SHIPPED", value: "12+ Production, Startup & Hackathon Systems" },
+  { label: "STATUS", value: "Open to Backend & Full-Stack Roles", highlight: true },
 ]
 
 export default function AboutSection() {
@@ -12,74 +14,55 @@ export default function AboutSection() {
     <section
       id="about"
       aria-label="About"
-      className="py-24 sm:py-28 bg-paper-sunken/70 border-b border-rule"
+      className="py-20 sm:py-24 bg-paper-sunken/70 border-b border-rule"
     >
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.45 }}
-          className="mb-12"
+          transition={{ duration: 0.4 }}
+          className="mb-10"
         >
-          <p className="text-xs font-mono uppercase tracking-wider text-ink-faint mb-2">
-            Background
+          <p className="font-mono text-xs uppercase tracking-wider text-ink-faint mb-2">
+            05 / Background
           </p>
-          <h2 className="text-4xl sm:text-5xl font-bold tracking-tight text-ink">About</h2>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-ink">About</h2>
         </motion.div>
 
-        <div className="grid lg:grid-cols-[0.88fr_1.12fr] gap-8 lg:gap-12 items-start">
-          {/* Left profile & stat card */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.45, delay: 0.08 }}
-            className="rounded-3xl border border-rule bg-paper-raised p-7"
-          >
-            <div className="flex items-center gap-4 pb-6 mb-6 border-b border-rule">
-              <div className="size-14 rounded-2xl bg-signal-soft border border-signal/35 flex items-center justify-center font-display text-xl font-bold text-signal shrink-0">
-                AM
-              </div>
-              <div>
-                <p className="font-display text-lg font-bold text-ink">Adeyemi Mubarak</p>
-                <p className="text-xs font-mono text-ink-faint mt-0.5">
-                  Full-Stack Software Engineer · Nigeria
-                </p>
-                <p className="text-xs text-ink-muted mt-0.5">Backend Dev @ Sysbeams</p>
-              </div>
-            </div>
-
-            <dl className="grid grid-cols-2 gap-4">
-              {stats.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="rounded-2xl border border-rule bg-paper-sunken/70 p-4"
+        <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-10 lg:gap-14 items-start">
+          {/* Hairline technical spec table — zero nested cards */}
+          <dl className="divide-y divide-rule border-y border-rule">
+            {specs.map((row) => (
+              <div
+                key={row.label}
+                className="py-3.5 grid grid-cols-[110px_1fr] gap-4 items-baseline"
+              >
+                <dt className="font-mono text-[11px] uppercase tracking-wider text-ink-faint">
+                  {row.label}
+                </dt>
+                <dd
+                  className={`text-sm font-medium ${
+                    row.highlight ? "font-mono text-signal" : "text-ink"
+                  }`}
                 >
-                  <dd
-                    className={`font-display text-2xl sm:text-3xl font-bold tabular-nums ${
-                      stat.accent ? "text-signal" : "text-ink"
-                    }`}
-                  >
-                    {stat.accent ? `• ${stat.value}` : stat.value}
-                  </dd>
-                  <dt className="text-xs font-mono text-ink-faint mt-1">{stat.label}</dt>
-                </div>
-              ))}
-            </dl>
-          </motion.div>
+                  {row.highlight ? `● ${row.value}` : row.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
 
-          {/* Right editorial narrative */}
+          {/* Editorial engineering narrative */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.45, delay: 0.14 }}
+            transition={{ duration: 0.4, delay: 0.08 }}
             className="space-y-5 text-base sm:text-lg text-ink-muted leading-relaxed"
           >
             <p>
-              I am a full-stack engineer focused on building cloud-native, reliable software with
-              the <strong className="text-ink font-semibold">.NET ecosystem (C#, ASP.NET Core)</strong>{" "}
+              I build cloud-native, verifiable software with the{" "}
+              <strong className="text-ink font-semibold">.NET ecosystem (C#, ASP.NET Core)</strong>{" "}
               and <strong className="text-ink font-semibold">Node.js</strong> on the backend, paired
               with <strong className="text-ink font-semibold">React, TypeScript, and Next.js</strong>{" "}
               on the frontend.
@@ -89,8 +72,8 @@ export default function AboutSection() {
               <strong className="text-ink font-semibold">healthtech</strong>,{" "}
               <strong className="text-ink font-semibold">agritech</strong>,{" "}
               <strong className="text-ink font-semibold">edtech</strong>, and{" "}
-              <strong className="text-ink font-semibold">developer tools</strong>, I care about
-              clear data models, deterministic verification, and systems that stay{" "}
+              <strong className="text-ink font-semibold">developer tools</strong>, I prioritize
+              clear relational schemas, deterministic verification, and systems that stay{" "}
               <span className="text-signal font-medium">
                 easy for the next engineer to ship on
               </span>
@@ -99,7 +82,7 @@ export default function AboutSection() {
             <p>
               From production school and university portals to 48-hour global hackathon builds with
               Team HackForge, I bridge clean architecture (CQRS, DDD, background workers, and
-              hardened auth) with fast, intentional user interfaces.
+              hardened auth) with sharp, fast interfaces.
             </p>
           </motion.div>
         </div>

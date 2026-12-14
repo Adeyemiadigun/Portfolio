@@ -1,9 +1,8 @@
 import { useState, useEffect } from "react"
-import { Menu, X, Sun, Moon, Search, FileText, ArrowUpRight } from "lucide-react"
+import { Menu, X, Sun, Moon, Search, ArrowUpRight } from "lucide-react"
 import { contactInfo } from "../data/projects"
 
 const links = [
-  { label: "Home", href: "#top" },
   { label: "Skills", href: "#skills" },
   { label: "Work", href: "#work" },
   { label: "Hackathons", href: "#hackathons" },
@@ -18,7 +17,7 @@ export default function Navbar({ theme, onToggleTheme, onOpenPalette }) {
   const [activeSection, setActiveSection] = useState("#top")
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
+    const onScroll = () => setScrolled(window.scrollY > 16)
     window.addEventListener("scroll", onScroll, { passive: true })
     return () => window.removeEventListener("scroll", onScroll)
   }, [])
@@ -43,25 +42,24 @@ export default function Navbar({ theme, onToggleTheme, onOpenPalette }) {
 
   return (
     <header
-      className={`sticky top-0 z-40 transition-colors duration-200 ${
+      className={`sticky top-0 z-40 border-b transition-colors duration-200 ${
         scrolled
-          ? "bg-paper/85 backdrop-blur-md border-b border-rule"
-          : "bg-transparent border-b border-transparent"
+          ? "bg-paper/90 backdrop-blur-md border-rule"
+          : "bg-paper border-rule/60"
       }`}
     >
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         <a
           href="#top"
-          className="font-display text-xl font-bold tracking-tight text-ink hover:opacity-90 transition-opacity"
+          className="font-display text-lg font-extrabold tracking-tight text-ink hover:opacity-85 transition-opacity"
         >
           AM<span className="text-signal">.</span>
+          <span className="hidden sm:inline font-mono text-[11px] font-normal text-ink-faint ml-2.5">
+            /dev
+          </span>
         </a>
 
-        {/* Floating pill dock on desktop */}
-        <nav
-          aria-label="Primary"
-          className="hidden lg:flex items-center gap-1 rounded-full p-1.5 border border-rule bg-paper-raised/85 backdrop-blur-xl shadow-sm"
-        >
+        <nav aria-label="Primary" className="hidden lg:flex items-center gap-6">
           {links.map((link) => {
             const isActive = activeSection === link.href
             return (
@@ -69,10 +67,8 @@ export default function Navbar({ theme, onToggleTheme, onOpenPalette }) {
                 key={link.href}
                 href={link.href}
                 aria-current={isActive ? "page" : undefined}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors ${
-                  isActive
-                    ? "bg-signal-soft text-signal"
-                    : "text-ink-muted hover:text-ink hover:bg-paper-sunken/70"
+                className={`font-mono text-xs transition-colors ${
+                  isActive ? "text-signal" : "text-ink-muted hover:text-ink"
                 }`}
               >
                 {link.label}
@@ -83,24 +79,23 @@ export default function Navbar({ theme, onToggleTheme, onOpenPalette }) {
             href={contactInfo.cvPath}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-medium text-ink-muted hover:text-ink hover:bg-paper-sunken/70 transition-colors"
+            className="inline-flex items-center gap-1 font-mono text-xs text-ink-muted hover:text-signal transition-colors"
           >
             Résumé
             <ArrowUpRight size={12} />
           </a>
         </nav>
 
-        {/* Right utilities: Command Palette + Theme Toggle + Mobile Menu */}
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={onOpenPalette}
             aria-label="Open command palette"
-            className="inline-flex items-center gap-2 h-10 px-3.5 rounded-full border border-rule bg-paper-raised/80 text-ink-muted hover:text-ink hover:border-rule-strong transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 h-9 px-3 rounded-md border border-rule bg-paper-sunken/70 text-ink-muted hover:text-ink hover:border-rule-strong transition-colors cursor-pointer"
           >
-            <Search size={14} />
-            <span className="hidden sm:inline text-xs">Search</span>
-            <kbd className="font-mono text-[11px] px-1.5 py-0.5 rounded bg-paper-sunken border border-rule text-ink-faint">
+            <Search size={13} />
+            <span className="hidden sm:inline font-mono text-xs">Jump</span>
+            <kbd className="font-mono text-[10px] px-1.5 py-0.5 rounded-sm bg-paper border border-rule text-ink-faint">
               ⌘K
             </kbd>
           </button>
@@ -109,27 +104,26 @@ export default function Navbar({ theme, onToggleTheme, onOpenPalette }) {
             type="button"
             onClick={onToggleTheme}
             aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-            className="inline-flex items-center justify-center size-10 rounded-full border border-rule bg-paper-raised/80 text-ink-muted hover:text-signal hover:border-rule-strong transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center size-9 rounded-md border border-rule bg-paper-sunken/70 text-ink-muted hover:text-signal hover:border-rule-strong transition-colors cursor-pointer"
           >
-            {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+            {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
           </button>
 
           <button
             type="button"
-            className="lg:hidden inline-flex items-center justify-center size-10 rounded-full border border-rule bg-paper-raised/80 text-ink hover:border-rule-strong transition-colors cursor-pointer"
+            className="lg:hidden inline-flex items-center justify-center size-9 rounded-md border border-rule bg-paper-sunken/70 text-ink hover:border-rule-strong transition-colors cursor-pointer"
             onClick={() => setOpen((v) => !v)}
             aria-label="Toggle navigation menu"
             aria-expanded={open}
           >
-            {open ? <X size={18} /> : <Menu size={18} />}
+            {open ? <X size={16} /> : <Menu size={16} />}
           </button>
         </div>
       </div>
 
-      {/* Mobile drawer */}
       {open && (
         <div className="lg:hidden bg-paper-raised border-b border-rule px-4 sm:px-6 py-4">
-          <div className="flex flex-col gap-1">
+          <div className="flex flex-col divide-y divide-rule">
             {links.map((link) => {
               const isActive = activeSection === link.href
               return (
@@ -137,10 +131,8 @@ export default function Navbar({ theme, onToggleTheme, onOpenPalette }) {
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className={`px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
-                    isActive
-                      ? "bg-signal-soft text-signal"
-                      : "text-ink-muted hover:text-ink hover:bg-paper-sunken"
+                  className={`py-2.5 font-mono text-sm transition-colors ${
+                    isActive ? "text-signal" : "text-ink-muted hover:text-ink"
                   }`}
                 >
                   {link.label}
@@ -152,10 +144,10 @@ export default function Navbar({ theme, onToggleTheme, onOpenPalette }) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setOpen(false)}
-              className="mt-2 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-signal text-signal-ink text-sm font-semibold"
+              className="pt-3 inline-flex items-center gap-1.5 font-mono text-sm text-signal"
             >
-              <FileText size={15} />
-              View Résumé PDF
+              Open Résumé PDF
+              <ArrowUpRight size={14} />
             </a>
           </div>
         </div>

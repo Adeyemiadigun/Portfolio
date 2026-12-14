@@ -118,7 +118,7 @@ export const skillMarqueeRow2 = [
     id: "payments",
     name: "Paystack / Nomba",
     subtitle: "Fintech & webhooks",
-    logo: "https://cdn.simpleicons.org/paystack/00C3F7",
+    logo: "/logos/paystack.svg",
     proof: "HMAC-verified webhooks, virtual accounts, escrow state machines, Flutterwave verification, and automated payouts.",
     usedIn: ["AjoCore", "InstaSafe", "FarmHand", "Minaret Admission API"],
   },

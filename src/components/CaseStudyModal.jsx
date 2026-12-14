@@ -51,7 +51,7 @@ export default function CaseStudyModal({ projectId, onClose, onSelectProject }) 
       onClick={onClose}
     >
       <div
-        className="w-full max-w-3xl max-h-[88vh] flex flex-col rounded-3xl border border-rule-strong bg-paper-raised shadow-2xl overflow-hidden"
+        className="w-full max-w-3xl max-h-[88vh] flex flex-col rounded-md border border-rule-strong bg-paper-raised shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top bar */}
@@ -110,7 +110,7 @@ export default function CaseStudyModal({ projectId, onClose, onSelectProject }) 
           </div>
 
           {project.screenshot && (
-            <div className="rounded-2xl overflow-hidden border border-rule-strong/60 bg-paper-sunken">
+            <div className="rounded-md overflow-hidden border border-rule-strong/60 bg-paper-sunken">
               <div className="flex items-center gap-2 px-3.5 py-2 border-b border-rule bg-paper-raised/95">
                 <div className="flex items-center gap-1.5">
                   <span className="size-2.5 rounded-full bg-rule-strong" />
